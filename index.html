@@ -12,7 +12,17 @@
 </head>
 
 <body>
-    <div id="game-container">
+    <div id="login-overlay">
+        <div class="login-box">
+            <h1>SYSTEM LOGIN</h1>
+            <p id="auth-error" class="hidden">Access Denied</p>
+            <input type="text" id="username" placeholder="USERNAME" autocomplete="off">
+            <input type="password" id="password" placeholder="PASSWORD" autocomplete="off">
+            <button id="login-btn">ENTER</button>
+        </div>
+    </div>
+
+    <div id="game-container" class="hidden">
         <div id="hud">
             <div id="score-label">SCORE: <span id="score-value">0000</span></div>
         </div>

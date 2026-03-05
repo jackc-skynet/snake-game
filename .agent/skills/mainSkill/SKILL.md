@@ -6,7 +6,8 @@
 - Use **CSS3** for neon-style glow effects and layout.
 
 ## Coding Standards
-- **Modular Logic**: Separate the game engine (loop), input handling, and rendering into distinct functions.
+- **Modular Logic**: Separate the game engine (loop), input handling, and rendering into distinct functions. 
+- **Auth Logic**: need to use user and password to login. one of user is "admin" and password is "admin". 
 - **State Management**: Maintain a clear `gameState` object containing snake coordinates, food position, and current score.
 - **Responsive Design**: The game board must resize dynamically to fit the browser window in the **Playground**.
 

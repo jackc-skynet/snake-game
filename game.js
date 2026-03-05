@@ -9,6 +9,14 @@ const scoreElement = document.getElementById('score-value');
 const gameOverElement = document.getElementById('game-over');
 const restartBtn = document.getElementById('restart-btn');
 
+// Login Elements
+const loginOverlay = document.getElementById('login-overlay');
+const gameContainer = document.getElementById('game-container');
+const loginBtn = document.getElementById('login-btn');
+const usernameInput = document.getElementById('username');
+const passwordInput = document.getElementById('password');
+const authError = document.getElementById('auth-error');
+
 // Constants
 const GRID_SIZE = 20;
 const INITIAL_SNAKE_LENGTH = 5;
@@ -28,13 +36,43 @@ let gameState = {
     speed: 100, // ms
     lastRenderTime: 0,
     isGameOver: false,
-    nextDirection: { dx: GRID_SIZE, dy: 0 }
+    nextDirection: { dx: GRID_SIZE, dy: 0 },
+    isAuthenticated: false
 };
+
+/**
+ * Handle Authentication
+ */
+function handleLogin() {
+    const user = usernameInput.value.trim();
+    const pass = passwordInput.value.trim();
+
+    if (user === 'admin' && pass === 'admin') {
+        gameState.isAuthenticated = true;
+        loginOverlay.classList.add('hidden');
+        gameContainer.classList.remove('hidden');
+        init();
+    } else {
+        authError.classList.remove('hidden');
+        passwordInput.value = '';
+        usernameInput.focus();
+    }
+}
+
+// Setup Login Listeners
+loginBtn.addEventListener('click', handleLogin);
+passwordInput.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') handleLogin();
+});
+usernameInput.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') passwordInput.focus();
+});
 
 /**
  * Initialize the game
  */
 function init() {
+    if (!gameState.isAuthenticated) return;
     resizeCanvas();
     resetGame();
     setupInput();
@@ -237,5 +275,3 @@ function updateScoreUI() {
 }
 
 window.addEventListener('resize', resizeCanvas);
-
-init();
